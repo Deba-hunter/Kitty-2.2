@@ -1,0 +1,43 @@
+name: Kitty 2.2 APK
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v4
+      - name: Install Android tools
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Build Kitty and run checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -f Kitty-2.2-Source.zip ]]; then
+            unzip -qo Kitty-2.2-Source.zip -d "$RUNNER_TEMP/src"
+            project="$RUNNER_TEMP/src/Kitty"
+          elif [[ -f Kitty/app/src/main/java/in/kitty/talk/Kitty.java ]]; then
+            project=Kitty
+          elif [[ -f app/src/main/java/in/kitty/talk/Kitty.java ]]; then
+            project=.
+          else
+            echo "::error::Upload Kitty-2.2-Source.zip to the top of the repository."
+            exit 1
+          fi
+          bash "$project/build.sh"
+          bash "$project/test.sh"
+          cp "$project/build/Kitty.apk" Kitty-2.2.apk
+      - uses: actions/upload-artifact@v7
+        with:
+          path: Kitty-2.2.apk
+          if-no-files-found: error
+          archive: false
