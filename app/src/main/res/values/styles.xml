@@ -1,1 +1,8 @@
-
+<resources>
+<string name="service">Kitty 2.2 reads visible labels and chat names for voice commands. It types, navigates and asks before sending. Optional Screen Scan reads one screenshot on device per request. Screenshots are not saved or uploaded. Disable at any time.</string>
+<style name="KittyTheme" parent="android:style/Theme.Material.NoActionBar">
+ <item name="android:fontFamily">sans</item><item name="android:colorAccent">#77F4CD</item>
+ <item name="android:windowBackground">#0B0D12</item><item name="android:statusBarColor">#0B0D12</item>
+ <item name="android:navigationBarColor">#0B0D12</item><item name="android:windowLightStatusBar">false</item>
+ <item name="android:windowLightNavigationBar">false</item><item name="android:colorBackground">#0B0D12</item>
+</style></resources>
